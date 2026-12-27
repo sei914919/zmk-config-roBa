@@ -7,7 +7,9 @@
 &kscan0 {
         col-gpios
             = <&xiao_d 10 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 9 GPIO_ACTIVE_HIGH>
+            // 診断用: D9 を駆動せず、代わりに未使用の P0.06（基板上の LED）を走査する。
+            // この状態でも U の位置で Y U I O P が入るなら、D9 の線に外から電圧がかかっている。
+            , <&gpio0 6 GPIO_ACTIVE_HIGH>
             , <&xiao_d 8 GPIO_ACTIVE_HIGH>
             , <&xiao_d 7 GPIO_ACTIVE_HIGH>
             , <&gpio0 10 GPIO_ACTIVE_HIGH>
