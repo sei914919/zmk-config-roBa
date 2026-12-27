@@ -7,7 +7,10 @@
 &kscan0 {
         col-gpios
             = <&xiao_d 10 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 9 GPIO_ACTIVE_HIGH>
+            // 応急処置: D9 の線には外から電圧がかかっているため、駆動しない（0V に落とすと電流が流れ続ける）。
+            // 代わりに未使用の P0.06（基板上の LED）を走査し、5キー同時入力をコンボで読み替える。
+            // 部品を修理したら <&xiao_d 9 GPIO_ACTIVE_HIGH> に戻す。
+            , <&gpio0 6 GPIO_ACTIVE_HIGH>
             , <&xiao_d 8 GPIO_ACTIVE_HIGH>
             , <&xiao_d 7 GPIO_ACTIVE_HIGH>
             , <&gpio0 10 GPIO_ACTIVE_HIGH>
